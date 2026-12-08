@@ -599,7 +599,7 @@ f""", // no newline at the end
         return builder.build() to keysInRowsField.get(builder) as ArrayList<ArrayList<KeyParams>>
     }
 
-    @Test fun placeholderAsOnlyPopup() { // https://github.com/HeliBorg/HeliBoard/issues/1324
+    @Test fun placeholderAsOnlyPopup() { // https://github.com/goldRaa/my-keyboard
         val keyParams = LayoutParser.parseJsonString("""[[{ "label": "ক", "popup": { "relevant": [
        { "type": "placeholder" }
       ]

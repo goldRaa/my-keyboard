@@ -466,7 +466,7 @@ class SuggestTest {
     }
 
     @Test fun `suggestions use manual caps modes`() {
-        // added in https://github.com/HeliBorg/HeliBoard/pull/1807 / cb0eae695f0cbd061e5bbcc416d6e14d18d869d8
+        // added in https://github.com/goldRaa/my-keyboard / cb0eae695f0cbd061e5bbcc416d6e14d18d869d8
         // manual caps mode can be set any time, even if there are already suggestions
         // on the phone this will give different suggestions because there is different proximityInfo (coming from keyboard, which is different when shifted)
         tapTypingSuggestions = suggestionResults(listOf(
@@ -532,7 +532,7 @@ class SuggestTest {
     }
 
     @Test fun `no caps mode autocorrect if word has many uppercase letters`() {
-        // bug report in https://github.com/HeliBorg/HeliBoard/issues/2162
+        // bug report in https://github.com/goldRaa/my-keyboard
         enableAutocorrect(confidenceAggressive)
         tapTypingSuggestions = suggestionResults(listOf(
             suggestion("but", 100),

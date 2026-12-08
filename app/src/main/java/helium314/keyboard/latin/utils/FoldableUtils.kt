@@ -27,7 +27,7 @@ object FoldableUtils {
         private set(value) {
             if (field == value) return
             // we could reload the keyboard at this point, but according to a user this is not necessary
-            // https://github.com/HeliBorg/HeliBoard/issues/1063#issuecomment-4178571414
+            // https://github.com/goldRaa/my-keyboard
             Log.v(TAG, "set isFolded to $value")
             field = value
         }

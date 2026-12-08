@@ -169,7 +169,7 @@ class InputLogicTest {
     }
 
     // todo: make it work, but it might not be that simple because adding is done in combiner
-    //  https://github.com/HeliBorg/HeliBoard/issues/214
+    //  https://github.com/goldRaa/my-keyboard
     @Test fun insertLetterIntoWordHangulFails() {
         if (BuildConfig.BUILD_TYPE == "runTests") return
         latinIME.switchToSubtype(SubtypeSettings.getResourceSubtypesForLocale("ko".constructLocale()).first())
@@ -496,8 +496,8 @@ class InputLogicTest {
         assertEquals("b", composingText)
     }
 
-    // https://github.com/HeliBorg/HeliBoard/issues/215
-    // https://github.com/HeliBorg/HeliBoard/issues/229
+    // https://github.com/goldRaa/my-keyboard
+    // https://github.com/goldRaa/my-keyboard
     @Test fun `autospace works in URL field when input isn't URL, also for multiple suggestions`() {
         latinIME.prefs().edit { putBoolean(Settings.PREF_URL_DETECTION, true) }
         setInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
@@ -540,7 +540,7 @@ class InputLogicTest {
         assertEquals("hi ${StringUtils.newSingleCodePointString(0x1F36D)}", text)
     }
 
-    // https://github.com/HeliBorg/HeliBoard/issues/230
+    // https://github.com/goldRaa/my-keyboard
     @Test fun `no autospace after opening quotes`() {
         chainInput("\"Hi\" \"h")
         assertEquals("\"Hi\" \"h", text)
@@ -640,7 +640,7 @@ class InputLogicTest {
         assertEquals("", text)
     }
 
-    // emoRegex update to unicode 16.0 was required, https://github.com/HeliBorg/HeliBoard/issues/1760
+    // emoRegex update to unicode 16.0 was required, https://github.com/goldRaa/my-keyboard
     @Test fun `emojis deleted one by one`() {
         chainInput("\uD83E\uDEC6\uD83E\uDEC6\uD83E\uDEC6")
         functionalKeyPress(KeyCode.DELETE)

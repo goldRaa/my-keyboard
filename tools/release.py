@@ -21,15 +21,15 @@ def update_translations():
     zip_file_name = "translations.zip"
     # currently need to download manually because auto-download is blocked by codeberg ai scraper defense
     if not os.path.isfile(zip_file_name):
-        url = "https://translate.codeberg.org/download/heliboard/?format=zip"
+        url = "https://translate.codeberg.org/download/my-keyboard/?format=zip"
         urlretrieve(url, zip_file_name)
-    # extract all in heliboard/heliboard/app/src/main/res and heliboard/heliboard/fastlane/metadata
+    # extract all in my-keyboard/my-keyboard/app/src/main/res and my-keyboard/my-keyboard/fastlane/metadata
     with zipfile.ZipFile(zip_file_name, "r") as f:
         for file in f.filelist:
-            if not file.filename.startswith("heliboard/heliboard/app/src/main/res")\
-                    and not file.filename.startswith("heliboard/heliboard/fastlane/metadata"):
+            if not file.filename.startswith("my-keyboard/my-keyboard/app/src/main/res")\
+                    and not file.filename.startswith("my-keyboard/my-keyboard/fastlane/metadata"):
                 continue
-            file.filename = file.filename.replace("heliboard/heliboard/", "")
+            file.filename = file.filename.replace("my-keyboard/my-keyboard/", "")
             f.extract(file)
     result = subprocess.run(["git", "status", "--short"], capture_output=True)
     if b"?? app/src/main/res/values" in result.stdout:
@@ -62,7 +62,7 @@ def read_dicts_readme() -> list[str]:
 
 
 # generate a list of dictionaries available in the dictionaries repository at (https://codeberg.org/Helium314/aosp-dictionaries
-# for convenient linking when adding dictionaries in HeliBoard.
+# for convenient linking when adding dictionaries in My Keyboard.
 def update_dict_list():
     lines = read_dicts_readme()
     mode = 0
@@ -133,7 +133,7 @@ def update_dict_hashes():
             f.write(line + "\n")
 
 
-# update khipro mapping json, see discussion at the bottom of https://github.com/HeliBorg/HeliBoard/pull/2134
+# update khipro mapping json, see discussion at the bottom of https://github.com/goldRaa/my-keyboard
 def update_khipro_mappings():
     source = "https://raw.githubusercontent.com/KhiproTeam/khipro-MIM-touchscreen/main/bn-khipro.mim"
     target = "app/src/main/assets/bn-khipro.mim"

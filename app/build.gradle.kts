@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.goldraa.mykeyboard"
         minSdk = 21
         targetSdk = 37
-        versionCode = 4201
-        versionName = "4.2"
+        versionCode = 100
+        versionName = "1.0"
         ndk {
             abiFilters.clear()
             abiFilters.add("arm64-v8a")
@@ -90,7 +90,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = "MyKeyboard_${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }
@@ -131,7 +131,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // see https://github.com/HeliBorg/HeliBoard/issues/477
+    // see https://github.com/goldRaa/my-keyboard
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
