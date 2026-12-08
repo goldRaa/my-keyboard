@@ -313,7 +313,7 @@ public final class BinaryDictionary extends Dictionary {
             }
             if (len > 0) {
                 SuggestedWordInfo info = new SuggestedWordInfo(
-                    new String(session.mOutputCodePoints, start, len),
+                    new String(session.mOutputCodePoints, start, len).replace((char) 0x0027, (char) 0x2019),
                     "" /* prevWordsContext */,
                     (int)(session.mOutputScores[j] * weightForLocale),
                     session.mOutputTypes[j],

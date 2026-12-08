@@ -6,11 +6,32 @@ plugins {
     kotlin("plugin.compose") version "2.4.0"
 }
 
+val personalStoreFilePath = project.findProperty("signingStoreFile") as? String
+val personalStorePassword = project.findProperty("signingStorePassword") as? String
+val personalKeyAlias = project.findProperty("signingKeyAlias") as? String
+val personalKeyPassword = project.findProperty("signingKeyPassword") as? String
+val personalStoreFile = personalStoreFilePath?.takeIf { it.isNotBlank() }?.let { file(it) }
+val hasPersonalSigning = personalStoreFile?.exists() == true &&
+    !personalStorePassword.isNullOrBlank() &&
+    !personalKeyAlias.isNullOrBlank() &&
+    !personalKeyPassword.isNullOrBlank()
+
 android {
     compileSdk = 37
 
+    signingConfigs {
+        create("releasePersonal") {
+            if (hasPersonalSigning) {
+                storeFile = personalStoreFile
+                storePassword = personalStorePassword
+                keyAlias = personalKeyAlias
+                keyPassword = personalKeyPassword
+            }
+        }
+    }
+
     defaultConfig {
-        applicationId = "helium314.keyboard"
+        applicationId = "io.github.goldraa.mykeyboard"
         minSdk = 21
         targetSdk = 37
         versionCode = 4201
@@ -28,6 +49,9 @@ android {
             isShrinkResources = false
             isDebuggable = false
             isJniDebuggable = false
+            if (hasPersonalSigning) {
+                signingConfig = signingConfigs.getByName("releasePersonal")
+            }
         }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
             isMinifyEnabled = true
