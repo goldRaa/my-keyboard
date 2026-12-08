@@ -38,9 +38,11 @@ class ComposedData(
         if (codePointSize > destination.size) {
             return -1
         }
-        return StringUtils.copyCodePointsAndReturnCodePointCount(
-            destination, mTypedWord, 0, lastIndex, true
-        )
+        val copied = StringUtils.copyCodePointsAndReturnCodePointCount(destination, mTypedWord, 0, lastIndex, true)
+        for (i in 0 until copied) {
+            if (destination[i] == 0x2019) destination[i] = 0x0027
+        }
+        return copied
     }
 
     companion object {
